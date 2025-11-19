@@ -1,5 +1,5 @@
 
-window.addEventListener("load", function () {
+window.addEventListener("DOMContentLoaded", function () {
   console.log("Good job opening the window");
 
   const video      = document.querySelector("#player1");
@@ -21,17 +21,16 @@ window.addEventListener("load", function () {
   console.log("loop is set to", video.loop);
 
   if (slider && slider.value !== "") {
-    video.volume = Math.min(Math.max(Number(slider.value) / 100, 0), 1);
+    video.volume = Number(slider.value) / 100;
   }
   updateVolumeText();
 
   function updateVolumeText() {
     if (volumeText) volumeText.textContent = Math.round(video.volume * 100) + "%";
   }
-
   playBtn?.addEventListener("click", () => {
-    video.play();
     updateVolumeText();
+    video.play();
     console.log("Play video, volume:", video.volume.toFixed(2));
   });
 
